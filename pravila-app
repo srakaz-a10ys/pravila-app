@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f5f1">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Правильно">
+  <meta name="description" content="Личный офлайн-справочник и тренажёр русского правописания">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon.svg">
+  <link rel="stylesheet" href="./style.css">
+  <title>Правильно — справочник</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">ЛИЧНЫЙ СПРАВОЧНИК</div>
+        <h1 id="screen-title">Правила</h1>
+      </div>
+      <button class="icon-btn" id="settings-open" aria-label="Настройки" title="Настройки">⚙</button>
+    </header>
+
+    <main id="main-content">
+      <section id="rules-screen" class="screen active">
+        <label class="search-wrap">
+          <span aria-hidden="true">⌕</span>
+          <input id="search" type="search" placeholder="Найти правило или пример…" autocomplete="off">
+          <button id="clear-search" class="clear-search" aria-label="Очистить поиск">×</button>
+        </label>
+        <nav id="category-list" class="chips" aria-label="Категории"></nav>
+        <div id="rules-list" class="rules-list"></div>
+        <div id="empty-state" class="empty-state hidden">
+          <div class="empty-icon">⌕</div>
+          <h2>Ничего не найдено</h2>
+          <p>Попробуйте изменить запрос или категорию.</p>
+        </div>
+      </section>
+
+      <section id="practice-screen" class="screen">
+        <div class="practice-heading">
+          <div>
+            <div class="eyebrow">ЗАКРЕПЛЯЙТЕ ЗНАНИЯ</div>
+            <h2>Практика</h2>
+          </div>
+          <span id="practice-count" class="subtle-count"></span>
+        </div>
+        <div class="practice-tabs" role="tablist">
+          <button class="practice-tab selected" data-mode="gap">Вставить</button>
+          <button class="practice-tab" data-mode="dictation">Диктант</button>
+          <button class="practice-tab" data-mode="mistakes">Повторить</button>
+        </div>
+        <div id="practice-card" class="practice-card"></div>
+      </section>
+
+      <section id="settings-screen" class="screen">
+        <div class="settings-section">
+          <h2>Внешний вид</h2>
+          <div class="setting-row">
+            <div><strong>Тёмная тема</strong><small>Комфортно для занятий вечером</small></div>
+            <label class="switch"><input id="theme-toggle" type="checkbox"><span></span></label>
+          </div>
+        </div>
+        <div class="settings-section">
+          <h2>Данные</h2>
+          <p class="settings-note">Правила, результаты и список повторения хранятся на этом устройстве. Регулярно сохраняйте резервную копию.</p>
+          <button id="export-btn" class="wide-button">↓　Экспорт базы (JSON)</button>
+          <label class="wide-button file-button">↑　Импорт базы
+            <input id="import-file" type="file" accept="application/json,.json">
+          </label>
+          <p id="backup-status" class="status-line" aria-live="polite"></p>
+        </div>
+        <div class="settings-section">
+          <h2>О приложении</h2>
+          <p class="settings-note">«Правильно» — личный офлайн-справочник. После первой загрузки приложение открывается без интернета. Для установки используйте меню браузера «Добавить на экран Домой».</p>
+          <div class="about-meta">Версия 1.0 · Данные остаются на вашем устройстве</div>
+        </div>
+      </section>
+
+      <section id="detail-screen" class="screen"></section>
+      <section id="editor-screen" class="screen"></section>
+    </main>
+
+    <button id="add-rule" class="fab" aria-label="Добавить правило">+</button>
+    <nav class="bottom-nav" aria-label="Основная навигация">
+      <button class="nav-item active" data-screen="rules-screen"><span>▤</span><small>Правила</small></button>
+      <button class="nav-item" data-screen="practice-screen"><span>✎</span><small>Практика</small></button>
+      <button class="nav-item" data-screen="settings-screen"><span>⚙</span><small>Настройки</small></button>
+    </nav>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js" defer></script>
+</body>
+</html>
